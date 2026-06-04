@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - ShopHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Contact Us</h1>
+    
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h4>Get in Touch</h4>
+                    <p class="text-muted">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                    
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" placeholder="Your name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="your@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="How can we help?">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-geo-alt-fill text-primary"></i> Address</h5>
+                    <p class="text-muted mb-0">123 Shopping Street<br>New York, NY 10001<br>United States</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-envelope-fill text-primary"></i> Email</h5>
+                    <p class="text-muted mb-0">support@shophub.com<br>sales@shophub.com</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5><i class="bi bi-telephone-fill text-primary"></i> Phone</h5>
+                    <p class="text-muted mb-0">+1 (555) 123-4567<br>Mon-Fri: 9am - 6pm EST</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5><i class="bi bi-clock-fill text-primary"></i> Business Hours</h5>
+                    <p class="text-muted mb-1">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                    <p class="text-muted mb-1">Saturday: 10:00 AM - 4:00 PM</p>
+                    <p class="text-muted mb-0">Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

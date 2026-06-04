@@ -1,0 +1,145 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content_title %}<h1>Dashboard</h1>{% endblock %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+
+<!-- Quick Stats Cards -->
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px;">
+
+  <div style="background:linear-gradient(135deg,#0d6efd,#0a58ca); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">{{ total_products }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">📦 Total Products</div>
+    <a href="{% url 'admin:store_product_changelist' %}" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View all →</a>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#198754,#146c43); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">{{ total_orders }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">🛒 Total Orders</div>
+    <a href="{% url 'admin:orders_order_changelist' %}" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View all →</a>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#6f42c1,#59359a); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">{{ total_users }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">👥 Registered Users</div>
+    <a href="{% url 'admin:auth_user_changelist' %}" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View all →</a>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#fd7e14,#dc6502); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">{{ pending_orders }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">🕐 Pending Orders</div>
+    <a href="{% url 'admin:orders_order_changelist' %}?status__exact=pending" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View →</a>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#20c997,#1aa179); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">${{ total_revenue }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">💰 Total Revenue</div>
+    <a href="{% url 'admin:orders_order_changelist' %}?payment_status__exact=completed" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View paid →</a>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#dc3545,#b02a37); color:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.15);">
+    <div style="font-size:2.2rem; font-weight:700;">{{ low_stock }}</div>
+    <div style="margin-top:4px; font-size:.9rem; opacity:.85;">⚠️ Low Stock Items</div>
+    <a href="{% url 'admin:store_product_changelist' %}" style="color:rgba(255,255,255,.8); font-size:.8rem; text-decoration:none;">View products →</a>
+  </div>
+
+</div>
+
+<!-- Quick Action Buttons -->
+<div style="background:#f8f9fa; border:1px solid #dee2e6; border-radius:10px; padding:20px; margin-bottom:28px;">
+  <h2 style="margin:0 0 16px; font-size:1rem; color:#495057; text-transform:uppercase; letter-spacing:.05em;">Quick Actions</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:10px;">
+    <a href="{% url 'admin:store_product_add' %}" style="background:#0d6efd; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">➕ Add Product</a>
+    <a href="{% url 'admin:store_category_add' %}" style="background:#6f42c1; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">📂 Add Category</a>
+    <a href="{% url 'admin:auth_user_add' %}" style="background:#198754; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">👤 Add User</a>
+    <a href="{% url 'admin:orders_order_changelist' %}?status__exact=pending" style="background:#fd7e14; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">🕐 Pending Orders</a>
+    <a href="{% url 'admin:store_product_changelist' %}?available__exact=0" style="background:#dc3545; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">❌ Unavailable Products</a>
+    <a href="/" target="_blank" style="background:#6c757d; color:white; padding:8px 16px; border-radius:6px; text-decoration:none; font-size:.9rem; font-weight:500;">🌐 View Site</a>
+  </div>
+</div>
+
+<!-- Recent Orders -->
+{% if recent_orders %}
+<div style="background:white; border:1px solid #dee2e6; border-radius:10px; padding:20px; margin-bottom:28px;">
+  <h2 style="margin:0 0 16px; font-size:1rem; color:#495057; text-transform:uppercase; letter-spacing:.05em;">Recent Orders</h2>
+  <table style="width:100%; border-collapse:collapse; font-size:.9rem;">
+    <thead>
+      <tr style="background:#f8f9fa; border-bottom:2px solid #dee2e6;">
+        <th style="padding:8px 12px; text-align:left;">Order #</th>
+        <th style="padding:8px 12px; text-align:left;">Customer</th>
+        <th style="padding:8px 12px; text-align:left;">Total</th>
+        <th style="padding:8px 12px; text-align:left;">Status</th>
+        <th style="padding:8px 12px; text-align:left;">Date</th>
+        <th style="padding:8px 12px; text-align:left;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr style="border-bottom:1px solid #f0f0f0; {% cycle 'background:#fafafa;' '' %}">
+        <td style="padding:8px 12px;"><code>{{ order.order_number }}</code></td>
+        <td style="padding:8px 12px;">{{ order.first_name }} {{ order.last_name }}</td>
+        <td style="padding:8px 12px; color:#198754; font-weight:600;">${{ order.total_amount }}</td>
+        <td style="padding:8px 12px;">
+          {% if order.status == 'pending' %}
+            <span style="background:#fff3cd; color:#664d03; padding:2px 8px; border-radius:10px; font-size:.8rem;">Pending</span>
+          {% elif order.status == 'processing' %}
+            <span style="background:#cfe2ff; color:#084298; padding:2px 8px; border-radius:10px; font-size:.8rem;">Processing</span>
+          {% elif order.status == 'shipped' %}
+            <span style="background:#d1ecf1; color:#0c5460; padding:2px 8px; border-radius:10px; font-size:.8rem;">Shipped</span>
+          {% elif order.status == 'delivered' %}
+            <span style="background:#d1e7dd; color:#0a3622; padding:2px 8px; border-radius:10px; font-size:.8rem;">Delivered</span>
+          {% else %}
+            <span style="background:#f8d7da; color:#842029; padding:2px 8px; border-radius:10px; font-size:.8rem;">Cancelled</span>
+          {% endif %}
+        </td>
+        <td style="padding:8px 12px; color:#6c757d;">{{ order.created_at|date:"M d, Y" }}</td>
+        <td style="padding:8px 12px;">
+          <a href="{% url 'admin:orders_order_change' order.id %}" style="color:#0d6efd; text-decoration:none;">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="margin-top:12px; text-align:right;">
+    <a href="{% url 'admin:orders_order_changelist' %}" style="color:#0d6efd; font-size:.85rem;">View all orders →</a>
+  </div>
+</div>
+{% endif %}
+
+<!-- Module list (default Django admin) -->
+{% for app in app_list %}
+<div class="app-{{ app.app_label }} module{% if app.app_url in request.path|slice:":"|add:app.app_url %} current-app{% endif %}">
+  <table>
+    <caption>
+      <a href="{{ app.app_url }}" class="section" title="{% blocktranslate with name=app.name %}Models in the {{ name }} application{% endblocktranslate %}">{{ app.name }}</a>
+    </caption>
+    {% for model in app.models %}
+    <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path %} current-model{% endif %}">
+      {% if model.admin_url %}
+      <th scope="row"><a href="{{ model.admin_url }}">{{ model.name }}</a></th>
+      {% else %}
+      <th scope="row">{{ model.name }}</th>
+      {% endif %}
+      <td>
+        {% if model.add_url %}
+        <a href="{{ model.add_url }}" class="addlink">{% translate 'Add' %}</a>
+        {% endif %}
+      </td>
+      <td>
+        {% if model.admin_url %}
+          {% if model.view_only %}
+          <a href="{{ model.admin_url }}" class="viewlink">{% translate 'View' %}</a>
+          {% else %}
+          <a href="{{ model.admin_url }}" class="changelink">{% translate 'Change' %}</a>
+          {% endif %}
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endfor %}
+
+{% endblock %}
